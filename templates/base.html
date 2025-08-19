@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ title or "Flask • Euler & Derivadas" }}</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+    <style>body{max-width:1000px;margin:0 auto;padding:1rem}</style>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <ul><li><strong>Numérico</strong></li></ul>
+        <ul>
+          <li><a href="{{ url_for('home') }}">Inicio</a></li>
+          <li><a href="{{ url_for('euler') }}">Método de Euler</a></li>
+          <li><a href="{{ url_for('derivadas') }}">Derivación Numérica</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main>
+      {% block content %}{% endblock %}
+    </main>
+  </body>
+</html>

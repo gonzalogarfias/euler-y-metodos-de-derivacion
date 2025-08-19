@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Derivación Numérica</h2>
+  <form method="POST">
+    <div class="grid">
+      <label>f(x) <input name="expr" type="text" value="sin(x)" placeholder="ej: exp(x)*cos(x)"></label>
+      <label>x <input name="x" type="number" step="any" value="0"></label>
+      <label>h <input name="h" type="number" step="any" value="0.0001"></label>
+    </div>
+    <fieldset>
+      <legend>Método</legend>
+      <input type="radio" id="forward" name="method" value="forward">
+      <label for="forward">Adelante</label>
+      <input type="radio" id="backward" name="method" value="backward">
+      <label for="backward">Atrás</label>
+      <input type="radio" id="central" name="method" value="central" checked>
+      <label for="central">Central</label>
+      <input type="radio" id="richardson" name="method" value="richardson">
+      <label for="richardson">Richardson</label>
+    </fieldset>
+    <button type="submit">Calcular</button>
+  </form>
+
+  {% if error %}<p style="color:#b00;">Error: {{ error }}</p>{% endif %}
+  {% if value is not none %}
+    <article>
+      <header><strong>Resultado</strong></header>
+      <p><code>f'(x) ≈ {{ value }}</code> usando <code>{{ method }}</code>.</p>
+    </article>
+  {% endif %}
+{% endblock %}

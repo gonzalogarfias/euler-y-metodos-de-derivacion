@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Método de Euler</h2>
+  <p class="muted">Forma: <code>y' = f(x, y)</code>. No se usa <code>math</code>.</p>
+  <form method="POST">
+    <div class="grid">
+      <label>f(x, y) <input name="f_expr" type="text" value="x + y"></label>
+      <label>x0 <input name="x0" type="number" step="any" value="0"></label>
+      <label>y0 <input name="y0" type="number" step="any" value="1"></label>
+    </div>
+    <details>
+      <summary>Parámetros de terminación</summary>
+      <div class="grid">
+        <label>xf <input name="xf" type="number" step="any" placeholder="Ej: 2.0"></label>
+        <label>h <input name="h" type="number" step="any" placeholder="Ej: 0.1"></label>
+        <label>n_steps <input name="n_steps" type="number" step="1" placeholder="Ej: 20"></label>
+      </div>
+      <small>Proporciona dos de: <code>xf</code>, <code>h</code>, <code>n_steps</code>. El tercero se deduce.</small>
+    </details>
+    <button type="submit">Calcular</button>
+  </form>
+
+  {% if error %}<p style="color:#b00;">Error: {{ error }}</p>{% endif %}
+
+  {% if result_table_html %}
+    <h3>Tabla de resultados</h3>
+    <div style="overflow:auto">{{ result_table_html|safe }}</div>
+    <h3>Gráfica</h3>
+    <img alt="Gráfica Euler" src="{{ plot_png }}" style="max-width:100%;height:auto;">
+  {% endif %}
+{% endblock %}

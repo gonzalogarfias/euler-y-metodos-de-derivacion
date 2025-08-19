@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Proyecto: Método de Euler y Derivación Numérica</h2>
+  <p>calcula y muestra tabla y gráfica directamente en la web.</p>
+  <ul>
+    <li><a href="{{ url_for('euler') }}">Método de Euler</a></li>
+    <li><a href="{{ url_for('derivadas') }}">Derivación Numérica</a></li>
+  </ul>
+{% endblock %}
